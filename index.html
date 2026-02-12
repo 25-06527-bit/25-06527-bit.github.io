@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Babii 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  /* Heart background */
+  background: url('heart-bg.jpg') no-repeat center center fixed;
+  background-size: cover;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease;
+  padding: 20px;
+  color: #fff; /* text over background */
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+button {
+  padding: 12px 24px;
+  font-size: 16px;
+  margin: 10px;
+  cursor: pointer;
+  border: none;
+  border-radius: 12px;
+  transition: transform 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.yes-button {
+  background-color: #ff4d88;
+  color: white;
+}
+
+.no-button {
+  background-color: gray;
+  color: white;
+}
+
+/* VIDEO SLOT */
+.video-slot {
+  width: 90%;        
+  height: auto;      
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+  margin-top: 20px;
+}
+
+.video-slot video {
+  width: 100%;
+  height: auto;          
+  max-height: 60vh;     
+  object-fit: contain;   
+}
+
+/* Message fade effect */
+.message-line {
+  opacity: 0;
+  font-size: 22px;
+  line-height: 1.6;
+  max-width: 700px;
+  margin: 10px auto;
+  text-align: center;
+  transition: opacity 1s ease;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Slide 1 -->
+<div class="slide active" id="slide1">
+  <h1>PLSSS READ THIS BABII KO 💌</h1>
+  <button class="yes-button" onclick="showSlide('slide2')">Yes</button>
+  <button class="no-button" onclick="showSlide('slideNo')">No</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" id="slide2">
+  <h1>Are you sure? Because your babi really loves you ❤️</h1>
+  <button class="yes-button" onclick="showSlide('slide3')">Yes I'm Sure 💖</button>
+</div>
+
+<!-- No Slide -->
+<div class="slide" id="slideNo">
+  <h1>Why nooo? 🥺</h1>
+  <p>Your babi will be sad 😢</p>
+  <button class="yes-button" onclick="showSlide('slide1')">Go Back</button>
+</div>
+
+<!-- Yay Slide -->
+<div class="slide" id="slide3">
+  <h1>Yayyyy! I love you so much babii ko 💕</h1>
+  <button class="yes-button" onclick="showSlide('slide4')">
+    Click to read his message 💌
+  </button>
+</div>
+
+<!-- Message Slide with fade-in lines -->
+<div class="slide" id="slide4">
+  <h1>His Message For You 💖</h1>
+  <div id="messageLines">
+    <p class="message-line">Hii babi ko 💕,</p>
+    <p class="message-line">Thank you for being in my life.</p>
+    <p class="message-line">You make my world brighter every day.</p>
+    <p class="message-line">I'm sorry if I've ever made you sad.</p>
+    <p class="message-line">Thank you for being my best friend, my partner, my inspiration, and my love.</p>
+    <p class="message-line">I'm so lucky to have you in my life babii ko 💕</p>
+  </div>
+  <button class="yes-button" onclick="showSlide('slideVideo')">Click to watch a video 💌</button>
+</div>
+
+<!-- Video Slide -->
+<div class="slide" id="slideVideo">
+  <h1>Special Video For You 💖</h1>
+  <p>Here’s a little something I made just for you 💕</p>
+  <div class="video-slot">
+    <video id="loveVideo" controls autoplay>
+      <source src="usVid.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function showSlide(id) {
+  const slides = document.querySelectorAll('.slide');
+  slides.forEach(slide => {
+    slide.classList.remove('active');
+  });
+  const currentSlide = document.getElementById(id);
+  currentSlide.classList.add('active');
+
+  // Play music on final slides
+  if (id === 'slide4' || id === 'slideVideo') {
+    const music = document.getElementById('bgMusic');
+    music.play();
+  }
+
+  // Auto-play video if on video slide
+  if (id === 'slideVideo') {
+    const video = document.getElementById('loveVideo');
+    video.play();
+  }
+
+  // Fade in message lines if slide4
+  if(id === 'slide4') {
+    const lines = document.querySelectorAll('#messageLines .message-line');
+    lines.forEach((line, index) => {
+      line.style.opacity = 0;
+      setTimeout(() => {
+        line.style.opacity = 1;
+      }, index * 1000); // 1 second interval for each line
+    });
+  }
+}
+</script>
+
+</body>
+</html>
